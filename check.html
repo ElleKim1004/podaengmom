@@ -57,9 +57,9 @@ const card=(x,name)=>{
   const u=el('ul','st');c.append(u);
   if(x.status==='취소'){u.append(step(false,'취소된 신청이에요','다시 원하시면 새로 신청해 주세요.'));return c}
   u.append(step(true,'신청 접수 완료',`${when(x.at)}에 잘 받았어요.`));
-  const ok=x.status==='마감';
-  if(!WAIT){u.append(step(ok,ok?'확정 완료':'확정 전',ok?'입금이 확인되어 일정표에 표시했어요.':'입금이 확인되면 확정돼요.'))}
-  else if(ok)u.append(step(true,'일정이 잡혔어요','포댕맘 일정표에 표시했어요. 자세한 내용은 포댕맘이 연락드릴게요.'));
+  const ok=x.status==='확정'||x.status==='마감';   // 확정: 날짜는 열어 둠, 마감: 일정표도 막음
+  if(!WAIT){u.append(step(ok,ok?'확정 완료':'확정 전',ok?'입금을 확인했어요. 약속한 날에 만나요!':'입금이 확인되면 확정돼요.'))}
+  else if(ok)u.append(step(true,'확정 완료','돌봄 일정이 확정됐어요. 약속한 날에 만나요!'));
   else u.append(step(false,'일정 확인 중','아직 예약이 확정된 것은 아니에요. 포댕맘이 확인하고 연락드릴게요.'));
   return c;
 };

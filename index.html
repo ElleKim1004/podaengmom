@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>포댕맘의 댕댕이 돌봄서비스</title>
-<meta name="claude:search" content="파주 운정·일산 주변 보호자를 위한 강아지 위탁 돌봄 랜딩페이지. 석 달 치 예약 달력에서 맡길 날짜를 고르고, 하루 요금과 산책 요금을 보고, 강아지의 나이·접종·건강 정보를 적어 문의 글을 복사한다. 분홍 바탕에 강아지 스티커를 붙인 돌봄 수첩 그림이 있는 펫시터 소개·예약 일정 페이지.">
+<meta name="claude:search" content="파주 운정·일산 주변 보호자를 위한 강아지 위탁 돌봄 랜딩페이지. 석 달 치 예약 달력에서 맡길 날짜를 고르고, 하루 요금과 산책 요금을 보고, 강아지의 나이·접종·건강 정보를 적어 카카오톡 오픈채팅으로 문의한다. 분홍 바탕에 강아지 스티커를 붙인 돌봄 수첩 그림이 있는 펫시터 소개·예약 일정 페이지.">
 <meta name="description" content="파주 운정·일산 주변 강아지 돌봄. 포댕맘 집에서 돌봐드려요. 하루 40,000원, 주말 60,000원. 예약 가능한 날짜를 바로 확인하세요.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
 <style>
@@ -124,7 +124,7 @@ fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:700;padding:0;mar
 #ask .ck label{display:flex;align-items:center;gap:8px;min-height:46px;margin:0;padding:0 16px;border:2px solid var(--ink);border-radius:23px;background:var(--card);font-weight:500;cursor:pointer}
 .ck input{width:20px;height:20px;margin:0;accent-color:var(--red)}#ask .ck label:focus-within{outline:3px solid var(--ink);outline-offset:2px}
 #ask .two{align-items:start}@media(min-width:761px){.msg{position:sticky;top:84px}}
-.msg{background:var(--card);border-radius:20px;padding:24px}.msg pre{margin:0 0 20px;font:inherit;white-space:pre-wrap;word-break:keep-all}.msg .btn{width:100%}
+.msg{background:var(--card);border-radius:20px;padding:24px}.msg pre{margin:0 0 20px;font:inherit;white-space:pre-wrap;word-break:keep-all}.msg .btn{width:100%;padding:0 10px}.btn.sec{margin-top:10px;background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.btn.sec:hover{background:var(--sky)}.ch a{display:inline-block;padding:8px 0;color:var(--ink);font-weight:500;overflow-wrap:anywhere}
 #done{min-height:1.65em;margin-top:10px;font-weight:500}.ch{margin-top:8px;padding-top:14px;border-top:1px solid var(--line)}
 footer{padding:36px 0 110px;font-size:15px;color:var(--sub)}footer .j{font-size:28px;color:var(--ink);margin-bottom:8px}
 .fix{display:none}@media(max-width:760px){.fix{display:flex;position:fixed;left:16px;right:16px;bottom:14px;z-index:6;box-shadow:0 4px 16px #0005;transition:transform .2s}.fix.off{transform:translateY(90px);visibility:hidden}}
@@ -148,8 +148,8 @@ footer{padding:36px 0 110px;font-size:15px;color:var(--sub)}footer .j{font-size:
 <div class="f"><label for="walk">산책</label><select id="walk"></select></div>
 <p>날짜는 <a href="#days" style="color:inherit;font-weight:700">달력</a>에서 고를 수 있어요. 적은 내용은 이 페이지에 저장되지 않아요.</p>
 </div>
-<div class="msg"><pre id="msg"></pre><button class="btn" id="copy" type="button">문의 글 복사하기</button><p id="done" role="status"></p>
-<p class="ch"><b>보내실 곳</b><br>문의 채널을 준비하고 있어요.</p></div>
+<div class="msg"><pre id="msg"></pre><a class="btn" id="kakao" href="https://open.kakao.com/o/s5gJmf2i" target="_blank" rel="noopener">복사하고 카카오톡 열기</a><button class="btn sec" id="copy" type="button">문의 글만 복사하기</button><p id="done" role="status"></p>
+<p class="ch"><b>보내실 곳</b><br>카카오톡 오픈채팅 ‘포댕맘’이에요. 채팅방이 열리면 복사한 글을 붙여넣어 보내 주세요.<br><a href="https://open.kakao.com/o/s5gJmf2i" target="_blank" rel="noopener">open.kakao.com/o/s5gJmf2i</a></p></div>
 </div></div></section>
 </main>
 <footer><div class="w"><p class="j">포댕맘의 댕댕이 돌봄서비스</p><p>파주 운정·일산 주변</p><p>동물위탁관리업 등록번호: 확인 후 표기</p></div></footer>
@@ -213,9 +213,20 @@ $('months').addEventListener('click',ev=>{
 });
 const save=()=>window.claude?.hot?.snapshot?.(()=>({s,e,f:F.map(i=>$(i).value),v:VAC.map((_,i)=>$('v'+i).checked)}));
 for(const i of[...F,...VAC.map((_,i)=>'v'+i)])$(i).addEventListener('input',()=>{text();save()});
-$('copy').addEventListener('click',async()=>{
-  try{await navigator.clipboard.writeText($('msg').textContent);$('done').textContent='복사했어요.'}
-  catch{const r=document.createRange();r.selectNodeContents($('msg'));const g=getSelection();g.removeAllRanges();g.addRange(r);$('done').textContent='글을 선택해 두었어요. 길게 눌러 복사해 주세요.'}
+const copy=()=>{
+  const x=document.createElement('textarea');x.value=$('msg').textContent;x.style.cssText='position:fixed;top:0;opacity:0';x.readOnly=true;
+  document.body.append(x);x.select();x.setSelectionRange(0,x.value.length);let ok=false;try{ok=document.execCommand('copy')}catch{}x.remove();return ok;
+};
+const pick=()=>{const r=document.createRange();r.selectNodeContents($('msg'));const g=getSelection();g.removeAllRanges();g.addRange(r)};
+let tried=false;
+$('kakao').addEventListener('click',ev=>{
+  if(copy()){$('done').textContent='복사했어요. 채팅방에 붙여넣어 주세요.';return}
+  if(tried)return;
+  ev.preventDefault();tried=true;pick();$('done').textContent='자동 복사가 안 됐어요. 선택된 글을 길게 눌러 복사한 뒤 버튼을 한 번 더 눌러 주세요.';
+});
+$('copy').addEventListener('click',()=>{
+  if(copy())$('done').textContent='복사했어요.';
+  else{pick();$('done').textContent='글을 선택해 두었어요. 길게 눌러 복사해 주세요.'}
 });
 const start=x=>{if(x&&x.s>=today){s=x.s;e=x.e??null}x?.f?.forEach((y,i)=>$(F[i]).value=y);x?.v?.forEach((y,i)=>$('v'+i).checked=y);draw()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);

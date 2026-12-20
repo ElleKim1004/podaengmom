@@ -22,10 +22,9 @@ h2{font-size:clamp(36px,5vw,52px)}p{margin:0;text-wrap:pretty}
 .btn:hover{background:#1b379f}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 .wait .go,body:not(.wait) .pre{display:none}
-.note{background:light-dark(#fff,#20223e);color:var(--txt);padding:14px 0;font-weight:500;text-align:center}
 </style>
 </head>
-<!-- 등록번호가 나오면 아래 body의 class="wait"를 지우세요. 정식 예약 화면으로 바뀝니다 -->
+<!-- class="wait": 일정 공유용 화면 -->
 <body class="wait">
 
 <style>
@@ -42,12 +41,11 @@ h1{font-size:clamp(40px,5vw,60px);word-spacing:-.08em}
 @media(max-width:760px){h1{font-size:min(10.4vw,60px)}.paws{display:none}.hero .w{grid-template-columns:minmax(0,1fr);gap:0}.hero .t{padding:28px 0 8px}.nb{max-width:340px;margin:12px auto 28px}.hero p{margin:14px 0 20px;font-size:18px}}
 </style>
 <header><div class="w"><a class="j" href="#top">포댕맘</a><nav aria-label="페이지 안내"><a href="#days">일정</a><a href="#know">안내</a><a href="#about">소개</a></nav></div></header>
-<div class="note pre"><div class="w">동물위탁관리업 등록을 준비하고 있어요. 지금은 예약과 결제를 받지 않아요.</div></div>
 <main id="top">
 <section class="hero"><svg class="paws" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g transform="translate(60 560) rotate(-20)" fill="var(--paw)"><ellipse cy="10" rx="17" ry="14"/><circle cx="-19" cy="-7" r="7"/><circle cx="-7" cy="-17" r="7.500"/><circle cx="7" cy="-17" r="7.500"/><circle cx="19" cy="-7" r="7"/></g><g transform="translate(250 590) rotate(-10)" fill="var(--paw)"><ellipse cy="10" rx="17" ry="14"/><circle cx="-19" cy="-7" r="7"/><circle cx="-7" cy="-17" r="7.500"/><circle cx="7" cy="-17" r="7.500"/><circle cx="19" cy="-7" r="7"/></g><g transform="translate(350 520) rotate(16)" fill="var(--paw)"><ellipse cy="10" rx="17" ry="14"/><circle cx="-19" cy="-7" r="7"/><circle cx="-7" cy="-17" r="7.500"/><circle cx="7" cy="-17" r="7.500"/><circle cx="19" cy="-7" r="7"/></g><g transform="translate(450 600) rotate(-12)" fill="var(--paw)"><ellipse cy="10" rx="17" ry="14"/><circle cx="-19" cy="-7" r="7"/><circle cx="-7" cy="-17" r="7.500"/><circle cx="7" cy="-17" r="7.500"/><circle cx="19" cy="-7" r="7"/></g><g transform="translate(540 60) rotate(18)" fill="var(--paw)"><ellipse cy="10" rx="17" ry="14"/><circle cx="-19" cy="-7" r="7"/><circle cx="-7" cy="-17" r="7.500"/><circle cx="7" cy="-17" r="7.500"/><circle cx="19" cy="-7" r="7"/></g><g transform="translate(1150 90) rotate(-14)" fill="var(--paw)"><ellipse cy="10" rx="17" ry="14"/><circle cx="-19" cy="-7" r="7"/><circle cx="-7" cy="-17" r="7.500"/><circle cx="7" cy="-17" r="7.500"/><circle cx="19" cy="-7" r="7"/></g><g transform="translate(1140 560) rotate(12)" fill="var(--paw)"><ellipse cy="10" rx="17" ry="14"/><circle cx="-19" cy="-7" r="7"/><circle cx="-7" cy="-17" r="7.500"/><circle cx="7" cy="-17" r="7.500"/><circle cx="19" cy="-7" r="7"/></g><g transform="translate(40 70) rotate(14)" fill="var(--paw)"><ellipse cy="10" rx="17" ry="14"/><circle cx="-19" cy="-7" r="7"/><circle cx="-7" cy="-17" r="7.500"/><circle cx="7" cy="-17" r="7.500"/><circle cx="19" cy="-7" r="7"/></g></svg><div class="w">
 <div class="t">
-<h1>우리 아이 이야기부터<br>들려주세요</h1>
-<p><span class="go">파주 운정·일산 주변 강아지를 포댕맘 집에서 돌봐드려요. 비어 있는 날짜를 보고 우리 아이 정보를 적어 신청해 주세요.</span><span class="pre">희망하는 날짜와 우리 아이 정보를 남겨 주세요. 등록이 끝나면 순서대로 연락드릴게요. 파주 운정&#8288;·&#8288;일산 주변 보호자님을 기다려요.</span></p>
+<h1><span class="go">우리 아이 이야기부터<br>들려주세요</span><span class="pre">포댕맘 일정을<br>미리 확인하세요</span></h1>
+<p><span class="go">파주 운정·일산 주변 강아지를 포댕맘 집에서 돌봐드려요. 비어 있는 날짜를 보고 우리 아이 정보를 적어 신청해 주세요.</span><span class="pre">파주 운정&#8288;·&#8288;일산 주변 보호자님이 예약 일정을 미리 보실 수 있게 포댕맘의 스케줄을 공유해 드려요.</span></p>
 <a class="btn" href="#days"><span class="go">가능한 날짜 보기</span><span class="pre">일정표 보기</span></a>
 </div>
 <svg class="nb" viewBox="550 48 548 690" role="img" aria-label="강아지 얼굴 스티커와 이름, 견종, 나이, 성격을 적은 돌봄 수첩 그림. 예시로 적은 내용이에요."><g transform="rotate(3 820 400)"><rect x="592" y="92" width="452" height="610" rx="18" fill="#e58fa3"/><rect x="580" y="80" width="452" height="610" rx="18" fill="#fff"/>
@@ -72,7 +70,7 @@ h1{font-size:clamp(40px,5vw,60px);word-spacing:-.08em}
 .hrs p{color:var(--ink);font-weight:700;font-size:17px;line-height:1.4}.hrs div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.g .hl{display:block;padding:8px 0 4px;text-align:left;color:var(--ink);font-size:15px}
 .hr{height:44px;padding:0;border:0;border-radius:10px;background:var(--card);color:var(--ink);font:500 16px/1 "IBM Plex Sans KR",sans-serif;cursor:pointer}.hr:hover:not(:disabled){box-shadow:inset 0 0 0 2px var(--ink)}.hr:disabled{background:none;color:var(--sub);text-decoration:line-through;cursor:not-allowed}.hr[aria-pressed=true]{background:var(--red);color:#fff}
 .d.ask{box-shadow:inset 0 0 0 3px var(--red)}
-.pick{position:sticky;bottom:12px;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;margin-top:32px;padding:18px 24px;border-radius:20px;background:var(--sun);box-shadow:0 4px 18px #0003}
+.pick.up{position:sticky;bottom:12px;z-index:4;box-shadow:0 4px 18px #0003}.pick{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;margin-top:32px;padding:18px 24px;border-radius:20px;background:var(--sun)}
 .pick p{flex:1 1 260px;font-size:18px;font-weight:500}.sl{display:flex;gap:10px;flex:0 1 auto}
 .sl button{min-height:54px;padding:6px 16px;border:0;border-radius:12px;background:var(--card);color:var(--ink);font:500 17px/1.35 "IBM Plex Sans KR",sans-serif;text-align:left;cursor:pointer}.sl button:hover{box-shadow:inset 0 0 0 2px var(--ink)}.sl small{display:block;font-size:14px;color:var(--sub)}.sl u{text-underline-offset:3px;white-space:nowrap}#days{overflow-anchor:none}
 @media(max-width:760px){.pick{padding:14px}.pick p{font-size:16px;flex-basis:100%}.sl{width:100%}.sl u{display:block}.sl button{flex:1;padding:6px 10px;font-size:16px}.pick .btn{width:100%;min-height:50px}}
@@ -84,7 +82,7 @@ h1{font-size:clamp(40px,5vw,60px);word-spacing:-.08em}
 <p class="lead"><span class="go">숫자만 있는 날은 비어 있고, 시간이 적힌 날은 그 시간에만 오실 수 있어요. 맡길 날과 데려갈 날을 차례로 누르고 시간도 골라 주세요.</span><span class="pre">숫자만 있는 날은 비어 있고, 시간이 적힌 날은 그 시간에만 비어 있어요. 희망하는 날이 있으면 맡길 날과 데려갈 날을 차례로 누르고 시간도 골라 주세요.</span></p>
 <ul class="busy" id="busy"></ul>
 <div id="months"></div>
-<div class="pick"><p id="picked" aria-live="polite"></p><div class="sl" id="sl" hidden></div><a class="btn" id="go" href="#ask" hidden><span class="go">이 일정으로 신청하기</span><span class="pre">이 일정으로 남기기</span></a></div>
+<div class="pick" id="pick"><p id="picked" aria-live="polite"></p><div class="sl" id="sl" hidden></div><a class="btn" id="go" href="#ask" hidden><span class="go">이 일정으로 신청하기</span><span class="pre">이 일정으로 남기기</span></a></div>
 </div></section>
 
 
@@ -106,7 +104,7 @@ h1{font-size:clamp(40px,5vw,60px);word-spacing:-.08em}
 </div></section>
 <section id="know"><div class="w"><h2>맡기기 전에 알아두세요</h2>
 <dl class="kn">
-<div><dt>요금은 펫봄 기준이에요</dt><dd>돌봄과 산책 요금은 <span class="go">펫봄 앱 기준으로 받아요.</span><span class="pre">펫봄 앱 기준으로 받을 예정이에요.</span></dd></div>
+<div><dt>요금은 펫봄 기준이에요</dt><dd>돌봄과 산책 요금은 <span class="go">펫봄 앱 기준으로 받아요.</span><span class="pre">펫봄 앱 요금을 따라요.</span></dd></div>
 <div><dt>돌봄은 포댕맘 집에서만 해요</dt><dd>보호자님 집으로 찾아가는 방문 돌봄은 하지 않아요.</dd></div>
 <div><dt>픽업과 드랍은 없어요</dt><dd>맡기는 날과 데려가는 날 모두 보호자님이 직접 오셔야 해요.</dd></div>
 <div><dt>산책은 따로 신청해요</dt><dd>신청서에서 원하는 산책 시간을 골라 주세요.</dd></div>
@@ -125,7 +123,7 @@ footer{padding:36px 0 110px;font-size:15px;color:var(--sub)}footer .j{font-size:
 @media(min-width:761px){footer{padding-bottom:40px}}
 </style>
 <section id="ask"><div class="w"><h2><span class="go">돌봄 신청하기</span><span class="pre">희망 날짜 남기기</span></h2>
-<p class="lead"><span class="go">우리 아이 정보를 적어 보내 주세요. 포댕맘이 일정을 확인하고 연락드려요.</span><span class="pre">남겨 주신 내용은 예약이 아니에요. 등록이 끝나면 포댕맘이 일정을 확인하고 연락드릴게요.</span></p>
+<p class="lead"><span class="go">우리 아이 정보를 적어 보내 주세요. 포댕맘이 일정을 확인하고 연락드려요.</span><span class="pre">희망하는 날짜와 우리 아이 정보를 남겨 주세요. 예약 확정은 아니고, 포댕맘이 일정을 확인한 뒤 연락드려요.</span></p>
 <p id="when"></p>
 <div class="sheet">
 <div id="open"><p>신청서는 새 창에서 열려요. 달력에서 고른 날짜와 시간이 미리 들어가 있어요.</p><a class="btn formlink" href="https://tally.so/r/kbABRR" target="_blank" rel="noopener"><span class="go">신청서 쓰기</span><span class="pre">아이 정보 남기기</span></a></div>
@@ -134,7 +132,7 @@ footer{padding:36px 0 110px;font-size:15px;color:var(--sub)}footer .j{font-size:
 <div class="talk"><p>미리 궁금한 점이 있으면 카카오톡 오픈채팅으로 물어보세요.</p><a class="btn sec" href="https://open.kakao.com/o/s5gJmf2i" target="_blank" rel="noopener">카카오톡으로 물어보기</a></div>
 </div></section>
 </main>
-<footer><div class="w"><p class="j">포댕맘의 댕댕이 돌봄서비스</p><p>파주 운정·일산 주변</p><p>동물위탁관리업 등록번호: <span class="go">확인 후 표기</span><span class="pre">등록 준비 중</span></p></div></footer>
+<footer><div class="w"><p class="j">포댕맘의 댕댕이 돌봄서비스</p><p>파주 운정·일산 주변</p></div></footer>
 <a class="btn fix" id="fix" href="#days"><span class="go">가능한 날짜 보기</span><span class="pre">일정표 보기</span></a>
 
 <script>
@@ -183,7 +181,7 @@ const cal=()=>{
 const at=x=>`${md(x)} ${hr(x)}`;
 const text=()=>{
   $('picked').textContent=warn||(ask?`${md(ask.d)} ${ask.k==='s'?'맡기는':'데려가는'} 시간을 골라 주세요.`:s===null?'맡길 날을 눌러 주세요.':e===null?'이제 데려갈 날을 눌러 주세요.':'이 일정이 맞나요? 누르면 시간을 바꿀 수 있어요.');
-  $('sl').hidden=s===null;$('go').hidden=s===null||e===null;
+  $('pick').classList.toggle('up',!!(warn||ask||s!==null));$('sl').hidden=s===null;$('go').hidden=s===null||e===null;
   $('sl').innerHTML=[['s','맡기는 날',s],['e','데려가는 날',e]].filter(x=>x[2]!==null).map(([k,n,x])=>`<button type="button" data-k="${k}" aria-label="${n} ${at(x)}, 시간 바꾸기"><small>${n}</small>${md(x)} <u>${hr(x)}</u></button>`).join('');
   const q=x=>at(x).replace(/ /g,'\u00a0');
   $('when').textContent=s===null?'달력에서 날짜와 시간을 고르면 신청서에 자동으로 들어가요.':e===null?`맡기는\u00a0날 ${q(s)}`:`맡기는\u00a0날 ${q(s)}, 데려가는\u00a0날 ${q(e)}`;

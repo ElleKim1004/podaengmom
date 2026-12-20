@@ -174,7 +174,7 @@ const cal=()=>{
     h+=`<div class="m"><h3>${dt(a).getUTCFullYear()}년 ${dt(a).getUTCMonth()+1}월</h3><div class="g">${[...W].map((w,k)=>`<span class="${k?'':'r'}">${w}</span>`).join('')}${'<span></span>'.repeat(dt(from).getUTCDay())}`;
     for(let d=from;d<z;d+=D){
       const f=info(d),on=d===day(s)||d===day(e),c=(on?'on':s!==null&&e!==null&&d>s&&d<e?'in':f.tag?'p':'')+(ask?.d===d&&!on?' ask':'');
-      h+=`<button type="button" class="d ${c}" data-d="${d}"${f.full?' disabled':''} aria-pressed="${on}" aria-label="${md(d)} ${f.full?'일정 있음':f.say||'예약 가능'}"><b>${dt(d).getUTCDate()}</b>${f.full?`<small>${document.body.className==='wait'?'일정':'마감'}</small>`:f.tag?`<small>${f.tag}</small>`:''}</button>`;
+      h+=`<button type="button" class="d ${c}" data-d="${d}"${f.full?' disabled':''} aria-pressed="${on}" aria-label="${md(d)} ${f.full?'마감':f.say||'예약 가능'}"><b>${dt(d).getUTCDate()}</b>${f.full?`<small>마감</small>`:f.tag?`<small>${f.tag}</small>`:''}</button>`;
       if(ask&&ask.d<=d&&(dt(d).getUTCDay()===6||d+D===z)&&d-ask.d<7*D&&ask.d>=d-dt(d).getUTCDay()*D&&ask.d>=a)h+=strip();
     }
     h+='</div></div>';
@@ -210,9 +210,9 @@ if(LIVE){
   document.body.append(w);
 }
 const draw=()=>{cal();text()};
-const busy=()=>$('busy').innerHTML=B.map(b=>`<li><b><span class="go">예약 마감</span><span class="pre">일정 있음</span></b> ${md(b.a)} ${hr(b.a)} ~ ${md(b.b)} ${hr(b.b)}</li>`).join('');
+const busy=()=>$('busy').innerHTML=B.map(b=>`<li><b>마감</b> ${md(b.a)} ${hr(b.a)} ~ ${md(b.b)} ${hr(b.b)}</li>`).join('');
 busy();
-/* 장부에서 확정완료된 일정의 날짜와 시간만 받아 일정표에 표시 */
+/* 장부에서 마감으로 바꾼 일정의 날짜와 시간만 받아 일정표에 표시 */
 if(API)fetch(API).then(r=>r.json()).then(r=>{B=ready([...BOOKINGS,...r.days]);if(s!==null&&!okS(s)||e!==null&&!okE(e)){s=e=ask=null;warn='고르신 사이에 일정이 확정됐어요. 맡길 날부터 다시 골라 주세요.'}busy();draw()}).catch(()=>{});
 if(API)document.querySelectorAll('.chk').forEach(a=>a.hidden=false);
 const show=(d,k)=>{

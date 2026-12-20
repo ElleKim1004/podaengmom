@@ -31,7 +31,7 @@ h2{font-size:clamp(36px,5vw,52px)}p{margin:0;text-wrap:pretty}
 header{position:sticky;top:0;z-index:5;background:var(--sun)}
 header .w{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:16px}
 header a{color:inherit;text-decoration:none}header .j{font-size:30px}
-nav{display:flex;gap:4px}nav a{padding:10px;font-weight:500;font-size:16px}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+nav{display:flex;gap:4px;white-space:nowrap}nav a{padding:10px;font-weight:500;font-size:16px}@media(max-width:420px){nav{gap:0}nav a{padding:10px 6px!important;font-size:15px!important}}nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .hero{position:relative;background:var(--sun);padding:0;overflow:hidden}.hero .w{position:relative}.paws{position:absolute;inset:0;width:100%;height:100%}
 .hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:40px}
 .hero .t{align-self:center;padding:48px 0 64px}
@@ -40,7 +40,7 @@ h1{font-size:clamp(40px,5vw,60px);word-spacing:-.08em}
 .nb{display:block;width:100%;max-width:490px;height:auto;margin:20px auto 36px}.nk,.nv{font:700 29px Gaegu,sans-serif;fill:#2447c7}.nk{fill:#d92f4d}.ns{font:400 20px Gaegu,sans-serif;fill:#1d3aa8}
 @media(max-width:760px){h1{font-size:min(10.4vw,60px)}.paws{display:none}.hero .w{grid-template-columns:minmax(0,1fr);gap:0}.hero .t{padding:28px 0 8px}.nb{max-width:340px;margin:12px auto 28px}.hero p{margin:14px 0 20px;font-size:18px}}
 </style>
-<header><div class="w"><a class="j" href="#top">포댕맘</a><nav aria-label="페이지 안내"><a href="#days">일정</a><a href="#know">안내</a><a href="#about">소개</a></nav></div></header>
+<header><div class="w"><a class="j" href="#top">포댕맘</a><nav aria-label="페이지 안내"><a href="#days">일정</a><a href="#know">안내</a><a href="#about">소개</a><a class="chk" href="check.html" hidden>신청 확인</a></nav></div></header>
 <main id="top">
 <section class="hero"><svg class="paws" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g transform="translate(60 560) rotate(-20)" fill="var(--paw)"><ellipse cy="10" rx="17" ry="14"/><circle cx="-19" cy="-7" r="7"/><circle cx="-7" cy="-17" r="7.500"/><circle cx="7" cy="-17" r="7.500"/><circle cx="19" cy="-7" r="7"/></g><g transform="translate(250 590) rotate(-10)" fill="var(--paw)"><ellipse cy="10" rx="17" ry="14"/><circle cx="-19" cy="-7" r="7"/><circle cx="-7" cy="-17" r="7.500"/><circle cx="7" cy="-17" r="7.500"/><circle cx="19" cy="-7" r="7"/></g><g transform="translate(350 520) rotate(16)" fill="var(--paw)"><ellipse cy="10" rx="17" ry="14"/><circle cx="-19" cy="-7" r="7"/><circle cx="-7" cy="-17" r="7.500"/><circle cx="7" cy="-17" r="7.500"/><circle cx="19" cy="-7" r="7"/></g><g transform="translate(450 600) rotate(-12)" fill="var(--paw)"><ellipse cy="10" rx="17" ry="14"/><circle cx="-19" cy="-7" r="7"/><circle cx="-7" cy="-17" r="7.500"/><circle cx="7" cy="-17" r="7.500"/><circle cx="19" cy="-7" r="7"/></g><g transform="translate(540 60) rotate(18)" fill="var(--paw)"><ellipse cy="10" rx="17" ry="14"/><circle cx="-19" cy="-7" r="7"/><circle cx="-7" cy="-17" r="7.500"/><circle cx="7" cy="-17" r="7.500"/><circle cx="19" cy="-7" r="7"/></g><g transform="translate(1150 90) rotate(-14)" fill="var(--paw)"><ellipse cy="10" rx="17" ry="14"/><circle cx="-19" cy="-7" r="7"/><circle cx="-7" cy="-17" r="7.500"/><circle cx="7" cy="-17" r="7.500"/><circle cx="19" cy="-7" r="7"/></g><g transform="translate(1140 560) rotate(12)" fill="var(--paw)"><ellipse cy="10" rx="17" ry="14"/><circle cx="-19" cy="-7" r="7"/><circle cx="-7" cy="-17" r="7.500"/><circle cx="7" cy="-17" r="7.500"/><circle cx="19" cy="-7" r="7"/></g><g transform="translate(40 70) rotate(14)" fill="var(--paw)"><ellipse cy="10" rx="17" ry="14"/><circle cx="-19" cy="-7" r="7"/><circle cx="-7" cy="-17" r="7.500"/><circle cx="7" cy="-17" r="7.500"/><circle cx="19" cy="-7" r="7"/></g></svg><div class="w">
 <div class="t">
@@ -129,6 +129,7 @@ footer{padding:36px 0 110px;font-size:15px;color:var(--sub)}footer .j{font-size:
 <div id="open"><p>신청서는 새 창에서 열려요. 달력에서 고른 날짜와 시간이 미리 들어가 있어요.</p><a class="btn formlink" href="https://tally.so/r/kbABRR" target="_blank" rel="noopener"><span class="go">신청서 쓰기</span><span class="pre">아이 정보 남기기</span></a></div>
 <div id="inline" hidden><iframe id="form" title="포댕맘 돌봄 신청서"></iframe><p class="alt">신청서가 보이지 않으면 <a class="formlink" href="https://tally.so/r/kbABRR" target="_blank" rel="noopener">새 창에서 열어 주세요</a></p></div>
 </div>
+<div class="talk chk" hidden><p>이미 제출하셨다면 강아지 이름과 휴대폰 번호로 확인할 수 있어요.</p><a class="btn sec" href="check.html">신청 확인하기</a></div>
 <div class="talk"><p>미리 궁금한 점이 있으면 카카오톡 오픈채팅으로 물어보세요.</p><a class="btn sec" href="https://open.kakao.com/o/s5gJmf2i" target="_blank" rel="noopener">카카오톡으로 물어보기</a></div>
 </div></section>
 </main>
@@ -141,6 +142,7 @@ footer{padding:36px 0 110px;font-size:15px;color:var(--sub)}footer .j{font-size:
 const BOOKINGS=[
   {from:'2027-01-08 20:00',to:'2027-01-12 12:00'},
 ];
+const API='https://script.google.com/macros/s/AKfycbyaZpAbEM67Bp0DoN3zIq6DngeAldUFa5RyTAmKat7HABbEpLfKSh356gPJODc_80CnPA/exec';               // 신청 장부 주소 (비어 있으면 위 목록만 사용)
 const MONTHS=3;            // 이번 달을 포함해 보여줄 개월 수
 const OPEN=8,CLOSE=22;     // 맡기고 데려갈 수 있는 시간 (8시~22시)
 /* ============================================================================ */
@@ -149,7 +151,8 @@ const t=s=>Date.parse(s.replace(' ','T')+':00Z');            // 한국 시각을
 const now=Date.now()+9*H,today=Math.floor((now+(24-CLOSE)*H)/D)*D;   // 오늘 고를 시간이 끝나면 내일부터 보여줌
 const dt=x=>new Date(x),md=x=>`${dt(x).getUTCMonth()+1}월 ${dt(x).getUTCDate()}일(${W[dt(x).getUTCDay()]})`;
 const hr=x=>{const h=dt(x).getUTCHours(),m=dt(x).getUTCMinutes();return(h==12?'낮 12':h<12?'오전 '+(h||12):'오후 '+(h-12))+'시'+(m?` ${m}분`:'')};
-const B=BOOKINGS.map(b=>({a:t(b.from),b:t(b.to)})).filter(b=>b.b>now).sort((x,y)=>x.a-y.a);
+const ready=l=>l.map(b=>({a:t(b.from),b:t(b.to)})).filter(b=>b.b>now&&b.b>b.a).sort((x,y)=>x.a-y.a||x.b-y.b).filter((b,i,l)=>!i||b.a!==l[i-1].a||b.b!==l[i-1].b);
+let B=ready(BOOKINGS);
 let s=null,e=null,ask=null,warn='';   // s·e: 맡기는·데려가는 일시, ask: 시간을 고르는 중인 날
 const day=x=>x===null?null:Math.floor(x/D)*D,hours=d=>Array.from({length:CLOSE-OPEN+1},(_,i)=>d+(OPEN+i)*H);
 const okS=x=>x>now&&!B.some(b=>b.a<=x&&b.b>x),okE=x=>x>now&&(s===null||x>s&&!B.some(b=>b.a<x&&b.b>s));
@@ -207,7 +210,11 @@ if(LIVE){
   document.body.append(w);
 }
 const draw=()=>{cal();text()};
-$('busy').innerHTML=B.map(b=>`<li><b><span class="go">예약 마감</span><span class="pre">일정 있음</span></b> ${md(b.a)} ${hr(b.a)} ~ ${md(b.b)} ${hr(b.b)}</li>`).join('');
+const busy=()=>$('busy').innerHTML=B.map(b=>`<li><b><span class="go">예약 마감</span><span class="pre">일정 있음</span></b> ${md(b.a)} ${hr(b.a)} ~ ${md(b.b)} ${hr(b.b)}</li>`).join('');
+busy();
+/* 장부에서 확정완료된 일정의 날짜와 시간만 받아 일정표에 표시 */
+if(API)fetch(API).then(r=>r.json()).then(r=>{B=ready([...BOOKINGS,...r.days]);if(s!==null&&!okS(s)||e!==null&&!okE(e)){s=e=ask=null;warn='고르신 사이에 일정이 확정됐어요. 맡길 날부터 다시 골라 주세요.'}busy();draw()}).catch(()=>{});
+if(API)document.querySelectorAll('.chk').forEach(a=>a.hidden=false);
 const show=(d,k)=>{
   if(!hours(d).some(k==='s'?okS:okE)){warn=k==='s'?'이날은 데려가는 날로만 고를 수 있어요. 맡길 날을 다시 골라 주세요.':'그 사이에 다른 일정이 있거나 남은 시간이 없어요. 맡길 날부터 다시 골라 주세요.';s=e=ask=null}
   else ask={d,k};

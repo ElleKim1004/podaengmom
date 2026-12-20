@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>신청 확인 - 포댕맘의 댕댕이 돌봄서비스</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--sun:light-dark(#ffc4d0,#4c2136);--paw:light-dark(#ffafc0,#5f2c45);--bg:light-dark(#fff,#171930);--sky:light-dark(#ffe98f,#453a12);--ink:light-dark(#1d3aa8,#f3ecff);--txt:light-dark(#263156,#e7e6f5);--sub:light-dark(#4d587e,#bfc2df);--red:light-dark(#2447c7,#3f62e0);--redt:light-dark(#cf2346,#ff9db0);--line:light-dark(#ffafc0,#4b4f7c);--shut:light-dark(#ffe1e7,#2d2c48);--card:light-dark(#fff,#20223e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.65 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+h1,h2,h3,.j{color:var(--ink);font-family:Gaegu,"IBM Plex Sans KR",sans-serif;font-weight:700;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,52px)}p{margin:0;text-wrap:pretty}
+.w{max-width:1160px;margin:auto;padding:0 20px}section{padding:clamp(56px,8vw,96px) 0}
+.lead{color:var(--sub);margin-top:12px;max-width:40em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border:0;border-radius:14px;background:var(--red);color:#fff;font:700 24px/1 Gaegu,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#1b379f}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.wait .go,body:not(.wait) .pre{display:none}
+header{background:var(--sun)}header .w{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:16px}header a{color:inherit;text-decoration:none}header .j{font-size:30px}header .b{padding:10px 0;font-weight:500;font-size:16px}
+main{background:var(--sun);min-height:calc(100vh - 60px)}main .w{max-width:640px}section{padding:clamp(36px,6vw,64px) 0 80px}h1{font-size:clamp(38px,6vw,54px)}.lead{color:var(--ink)}
+form,.card{background:var(--card);border-radius:20px;padding:26px;margin-top:26px}label{display:block;font-weight:500;margin-bottom:6px}label+input{margin-bottom:20px}
+input{width:100%;height:54px;padding:0 16px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--txt);font:500 18px "IBM Plex Sans KR",sans-serif}input:focus{outline:3px solid var(--ink);outline-offset:1px}input[aria-invalid=true]{border-color:var(--redt)}
+form .btn{width:100%}.btn:disabled{opacity:.6;cursor:default}.msg{margin-top:26px;font-size:18px;font-weight:500;color:var(--ink)}.msg a{color:inherit}
+.card h2{font-size:32px}.card .dt{margin-top:10px;font-size:18px}.card .dt b{font-weight:500;color:var(--sub);margin-right:8px}
+.st{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}.st li{display:flex;gap:12px;align-items:flex-start;color:var(--sub)}.st i{flex:none;width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line)}
+.st .ok{color:var(--txt)}.st .ok i{background:var(--red);box-shadow:none;position:relative}.st .ok i:after{content:"";position:absolute;left:10px;top:6px;width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(42deg)}.st strong{display:block;font-weight:700}.st .ok strong{color:var(--ink)}.st small{font-size:15px}[hidden]{display:none!important}
+</style>
+</head>
+<!-- class="wait": 일정 공유용 화면 -->
+<body class="wait">
+<header><div class="w"><a class="j" href="./">포댕맘</a><a class="b" href="./#days">일정표 보기</a></div></header>
+<main><section><div class="w">
+<h1>신청 확인하기</h1>
+<p class="lead">신청서에 적은 강아지 이름과 휴대폰 번호를 넣어 주세요.</p>
+<form id="f" novalidate>
+<label for="name">강아지 이름</label><input id="name" autocomplete="off" maxlength="30" placeholder="예: 콩이">
+<label for="phone">휴대폰 번호</label><input id="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="17" placeholder="010-0000-0000">
+<button class="btn" id="go">확인하기</button>
+</form>
+<div id="out" aria-live="polite"></div>
+</div></section></main>
+<script>
+{
+const API='https://script.google.com/macros/s/AKfycbyaZpAbEM67Bp0DoN3zIq6DngeAldUFa5RyTAmKat7HABbEpLfKSh356gPJODc_80CnPA/exec';                // 신청 장부 주소
+const WAIT=document.body.classList.contains('wait'),$=i=>document.getElementById(i),W='일월화수목금토';
+const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
+const when=(d,h)=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d);if(!m)return d||'미정';let o=`${+m[2]}월 ${+m[3]}일(${W[new Date(Date.UTC(m[1],m[2]-1,m[3])).getUTCDay()]})`;const q=/^(\d{2}):(\d{2})$/.exec(h);if(q)o+=` ${+q[1]===12?'낮 12':+q[1]<12?'오전 '+(+q[1]||12):'오후 '+(q[1]-12)}시${+q[2]?` ${+q[2]}분`:''}`;return o};
+const say=(t,link)=>{const p=el('p','msg',t);if(link){const a=el('a','','카카오톡으로 물어보기');a.href='https://open.kakao.com/o/s5gJmf2i';a.target='_blank';a.rel='noopener';p.append(' ',a)}$('out').replaceChildren(p)};
+const step=(ok,t,d)=>{const li=el('li',ok?'ok':''),b=el('div');li.append(el('i'),b);b.append(el('strong','',t),el('small','',d));return li};
+const card=(x,name)=>{
+  const c=el('div','card');c.append(el('h2','',name));
+  for(const[k,v]of[['맡기는 날',when(x.in,x.inTime)],['데려가는 날',when(x.out,x.outTime)]]){const p=el('p','dt');p.append(el('b','',k),v);c.append(p)}
+  const u=el('ul','st');c.append(u);
+  if(x.status==='취소'){u.append(step(false,'취소된 신청이에요','다시 원하시면 새로 신청해 주세요.'));return c}
+  u.append(step(true,'신청 접수 완료',`${when(x.at)}에 잘 받았어요.`));
+  const ok=x.status==='확정완료';
+  if(!WAIT){u.append(step(ok,ok?'확정 완료':'확정 전',ok?'입금이 확인되어 일정표에 표시했어요.':'입금이 확인되면 확정돼요.'))}
+  else if(ok)u.append(step(true,'일정이 잡혔어요','포댕맘 일정표에 표시했어요. 자세한 내용은 포댕맘이 연락드릴게요.'));
+  else u.append(step(false,'일정 확인 중','아직 예약이 확정된 것은 아니에요. 포댕맘이 확인하고 연락드릴게요.'));
+  return c;
+};
+$('phone').addEventListener('input',()=>{const d=$('phone').value.replace(/\D/g,'').replace(/^820?/,'0').slice(0,11);$('phone').value=d.length<4?d:d.length<8?`${d.slice(0,3)}-${d.slice(3)}`:`${d.slice(0,3)}-${d.slice(3,d.length-4)}-${d.slice(-4)}`});
+$('f').addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  const name=$('name').value.trim(),phone=$('phone').value.replace(/\D/g,''),bad=[['name',!name],['phone',!/^01\d{8,9}$/.test(phone)]];
+  bad.forEach(([i,b])=>$(i).setAttribute('aria-invalid',b));const f=bad.find(x=>x[1]);
+  if(f){say(f[0]==='name'?'강아지 이름을 적어 주세요.':'휴대폰 번호를 다시 확인해 주세요.');return $(f[0]).focus()}
+  const b=$('go');b.disabled=true;b.textContent='찾는 중';
+  try{
+    const r=await(await fetch(API,{method:'POST',body:JSON.stringify({name,phone})})).json();   // 번호는 주소에 싣지 않음
+    if(r.error==='wait')say('여러 번 맞지 않아 잠시 쉬고 있어요. 10분 뒤에 다시 해 주세요.',true);
+    else if(!r.items)throw 0;
+    else if(!r.items.length)say('맞는 신청을 찾지 못했어요. 신청서에 적은 이름과 번호가 맞는지 봐 주세요. 방금 제출했다면 1분 뒤에 다시 해 주세요.',true);
+    else $('out').replaceChildren(...r.items.map(x=>card(x,name)));
+  }catch(_){say('지금은 확인할 수 없어요. 잠시 뒤에 다시 해 주세요.',true)}
+  b.disabled=false;b.textContent='확인하기';$('out').scrollIntoView({block:'nearest'});
+});
+}
+</script>
+</body>
+</html>

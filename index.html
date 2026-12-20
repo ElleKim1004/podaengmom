@@ -64,7 +64,8 @@ h1{font-size:clamp(40px,5vw,60px);word-spacing:-.08em}
 .d{height:54px;padding:0;border:0;border-radius:12px;background:none;color:var(--ink);font:500 17px/1.2 "IBM Plex Sans KR",sans-serif;cursor:pointer}
 .d small{display:block;font-size:13px;letter-spacing:-.04em;white-space:nowrap}
 .d:hover:not(:disabled){background:var(--sky)}.d:disabled{background:var(--shut);color:var(--sub);cursor:not-allowed}.d:disabled b{text-decoration:line-through}.d b{font-weight:500}
-.d.p{box-shadow:inset 0 0 0 2px var(--line)}
+.d small.c{font-size:12px;letter-spacing:-.08em}
+.d.p,.d.h{box-shadow:inset 0 0 0 2px var(--line)}
 .d.in{background:var(--sky)}.d.on,.d.on:hover:not(:disabled){background:var(--red);color:#fff}
 .hrs{grid-column:1/-1;margin:6px 0 10px;padding:14px;border-radius:16px;background:var(--sky);scroll-margin:76px 0 200px}
 .hrs p{color:var(--ink);font-weight:700;font-size:17px;line-height:1.4}.hrs div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.g .hl{display:block;padding:8px 0 4px;text-align:left;color:var(--ink);font-size:15px}
@@ -74,7 +75,7 @@ h1{font-size:clamp(40px,5vw,60px);word-spacing:-.08em}
 .pick p{flex:1 1 260px;font-size:18px;font-weight:500}.sl{display:flex;gap:10px;flex:0 1 auto}
 .sl button{min-height:54px;padding:6px 16px;border:0;border-radius:12px;background:var(--card);color:var(--ink);font:500 17px/1.35 "IBM Plex Sans KR",sans-serif;text-align:left;cursor:pointer}.sl button:hover{box-shadow:inset 0 0 0 2px var(--ink)}.sl small{display:block;font-size:14px;color:var(--sub)}.sl u{text-underline-offset:3px;white-space:nowrap}#days{overflow-anchor:none}
 @media(max-width:760px){.pick{padding:14px}.pick p{font-size:16px;flex-basis:100%}.sl{width:100%}.sl u{display:block}.sl button{flex:1;padding:6px 10px;font-size:16px}.pick .btn{width:100%;min-height:50px}}
-.busy{list-style:none;padding:0;margin:22px 0 0}.busy li{font-size:18px}.busy b{color:var(--redt)}
+.busy{list-style:none;padding:0;margin:22px 0 0}.busy li{font-size:18px}.busy b{color:var(--redt)}.busy span{white-space:nowrap}
 @media(max-width:960px){#months{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}}
 </style>
 <section id="days"><div class="w">
@@ -152,10 +153,11 @@ const now=Date.now()+9*H,today=Math.floor((now+(24-CLOSE)*H)/D)*D;   // 오늘 �
 const dt=x=>new Date(x),md=x=>`${dt(x).getUTCMonth()+1}월 ${dt(x).getUTCDate()}일(${W[dt(x).getUTCDay()]})`;
 const hr=x=>{const h=dt(x).getUTCHours(),m=dt(x).getUTCMinutes();return(h==12?'낮 12':h<12?'오전 '+(h||12):'오후 '+(h-12))+'시'+(m?` ${m}분`:'')};
 const ready=l=>l.map(b=>({a:t(b.from),b:t(b.to)})).filter(b=>b.b>now&&b.b>b.a).sort((x,y)=>x.a-y.a||x.b-y.b).filter((b,i,l)=>!i||b.a!==l[i-1].a||b.b!==l[i-1].b);
-let B=ready(BOOKINGS);
+let B=ready(BOOKINGS),C=[];             // B: 마감된 일정, C: 접수완료(입금 확인) 일정. C는 표시만 하고 막지 않음
 let s=null,e=null,ask=null,warn='';   // s·e: 맡기는·데려가는 일시, ask: 시간을 고르는 중인 날
 const day=x=>x===null?null:Math.floor(x/D)*D,hours=d=>Array.from({length:CLOSE-OPEN+1},(_,i)=>d+(OPEN+i)*H);
 const okS=x=>x>now&&!B.some(b=>b.a<=x&&b.b>x),okE=x=>x>now&&(s===null||x>s&&!B.some(b=>b.a<x&&b.b>s));
+const held=d=>C.some(b=>b.a<d+D&&b.b>d);
 const info=d=>{
   const hit=B.filter(b=>b.a<d+D&&b.b>d);if(!hit.length)return{};
   if(!hours(d).some(x=>!B.some(b=>b.a<x&&b.b>x)))return{full:1};
@@ -173,8 +175,8 @@ const cal=()=>{
     const a=Date.UTC(Y,M+i,1),z=Date.UTC(Y,M+i+1,1),from=Math.max(a,today);
     h+=`<div class="m"><h3>${dt(a).getUTCFullYear()}년 ${dt(a).getUTCMonth()+1}월</h3><div class="g">${[...W].map((w,k)=>`<span class="${k?'':'r'}">${w}</span>`).join('')}${'<span></span>'.repeat(dt(from).getUTCDay())}`;
     for(let d=from;d<z;d+=D){
-      const f=info(d),on=d===day(s)||d===day(e),c=(on?'on':s!==null&&e!==null&&d>s&&d<e?'in':f.tag?'p':'')+(ask?.d===d&&!on?' ask':'');
-      h+=`<button type="button" class="d ${c}" data-d="${d}"${f.full?' disabled':''} aria-pressed="${on}" aria-label="${md(d)} ${f.full?'마감':f.say||'예약 가능'}"><b>${dt(d).getUTCDate()}</b>${f.full?`<small>마감</small>`:f.tag?`<small>${f.tag}</small>`:''}</button>`;
+      const f=info(d),g=!f.full&&held(d),on=d===day(s)||d===day(e),c=(on?'on':s!==null&&e!==null&&d>s&&d<e?'in':(f.tag?'p':'')+(g?' h':''))+(ask?.d===d&&!on?' ask':'');
+      h+=`<button type="button" class="d ${c}" data-d="${d}"${f.full?' disabled':''} aria-pressed="${on}" aria-label="${md(d)} ${f.full?'마감':(g?'접수완료, ':'')+(f.say||'예약 가능')}"><b>${dt(d).getUTCDate()}</b>${f.full?`<small>마감</small>`:f.tag||g?f.tag?`<small>${f.tag}</small>`:'<small class="c">접수완료</small>':''}</button>`;
       if(ask&&ask.d<=d&&(dt(d).getUTCDay()===6||d+D===z)&&d-ask.d<7*D&&ask.d>=d-dt(d).getUTCDay()*D&&ask.d>=a)h+=strip();
     }
     h+='</div></div>';
@@ -210,10 +212,11 @@ if(LIVE){
   document.body.append(w);
 }
 const draw=()=>{cal();text()};
-const busy=()=>$('busy').innerHTML=B.map(b=>`<li><b>마감</b> ${md(b.a)} ${hr(b.a)} ~ ${md(b.b)} ${hr(b.b)}</li>`).join('');
+const line=(n,x)=>b=>`<li><b>${n}</b> ${md(b.a)} ${hr(b.a)} ~ ${md(b.b)} ${hr(b.b)}${x}</li>`;
+const busy=()=>$('busy').innerHTML=B.map(line('마감','')).join('')+C.map(line('접수완료',' <span>(신청은 계속 받아요)</span>')).join('');
 busy();
-/* 장부에서 마감으로 바꾼 일정의 날짜와 시간만 받아 일정표에 표시 */
-if(API)fetch(API).then(r=>r.json()).then(r=>{B=ready([...BOOKINGS,...r.days]);if(s!==null&&!okS(s)||e!==null&&!okE(e)){s=e=ask=null;warn='고르신 사이에 일정이 확정됐어요. 맡길 날부터 다시 골라 주세요.'}busy();draw()}).catch(()=>{});
+/* 장부에서 날짜와 시간만 받아 일정표에 표시: "마감"은 막고, "확정"(입금 확인)은 "접수완료"로 표시 */
+if(API)fetch(API).then(r=>r.json()).then(r=>{B=ready([...BOOKINGS,...r.days]);C=ready(r.held||[]);if(s!==null&&!okS(s)||e!==null&&!okE(e)){s=e=ask=null;warn='고르신 사이에 일정이 확정됐어요. 맡길 날부터 다시 골라 주세요.'}busy();draw()}).catch(()=>{});
 if(API)document.querySelectorAll('.chk').forEach(a=>a.hidden=false);
 const show=(d,k)=>{
   if(!hours(d).some(k==='s'?okS:okE)){warn=k==='s'?'이날은 데려가는 날로만 고를 수 있어요. 맡길 날을 다시 골라 주세요.':'그 사이에 다른 일정이 있거나 남은 시간이 없어요. 맡길 날부터 다시 골라 주세요.';s=e=ask=null}

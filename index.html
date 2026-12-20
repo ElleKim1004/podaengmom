@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>포댕맘의 댕댕이 돌봄서비스</title>
 <meta name="claude:search" content="파주 운정·일산 주변 보호자를 위한 강아지 위탁 돌봄 랜딩페이지. 석 달 치 예약 달력에서 맡길 날짜를 고르고, 하루 요금과 산책 요금을 보고, 강아지의 나이·접종·건강 정보를 신청서에 적어 보낸다. 분홍 바탕에 강아지 스티커를 붙인 돌봄 수첩 그림이 있는 펫시터 소개·예약 일정 페이지.">
@@ -20,9 +21,12 @@ h2{font-size:clamp(36px,5vw,52px)}p{margin:0;text-wrap:pretty}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border:0;border-radius:14px;background:var(--red);color:#fff;font:700 24px/1 Gaegu,sans-serif;text-decoration:none;cursor:pointer}
 .btn:hover{background:#1b379f}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.wait .go,body:not(.wait) .pre{display:none}
+.note{background:light-dark(#fff,#20223e);color:var(--txt);padding:14px 0;font-weight:500;text-align:center}
 </style>
 </head>
-<body>
+<!-- 등록번호가 나오면 아래 body의 class="wait"를 지우세요. 정식 예약 화면으로 바뀝니다 -->
+<body class="wait">
 
 <style>
 header{position:sticky;top:0;z-index:5;background:var(--sun)}
@@ -38,12 +42,13 @@ h1{font-size:clamp(40px,5vw,60px);word-spacing:-.08em}
 @media(max-width:760px){h1{font-size:min(10.4vw,60px)}.paws{display:none}.hero .w{grid-template-columns:minmax(0,1fr);gap:0}.hero .t{padding:28px 0 8px}.nb{max-width:340px;margin:12px auto 28px}.hero p{margin:14px 0 20px;font-size:18px}}
 </style>
 <header><div class="w"><a class="j" href="#top">포댕맘</a><nav aria-label="페이지 안내"><a href="#days">일정</a><a href="#price">요금</a><a href="#about">소개</a></nav></div></header>
+<div class="note pre"><div class="w">동물위탁관리업 등록을 준비하고 있어요. 지금은 예약과 결제를 받지 않아요.</div></div>
 <main id="top">
 <section class="hero"><svg class="paws" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g transform="translate(60 560) rotate(-20)" fill="var(--paw)"><ellipse cy="10" rx="17" ry="14"/><circle cx="-19" cy="-7" r="7"/><circle cx="-7" cy="-17" r="7.500"/><circle cx="7" cy="-17" r="7.500"/><circle cx="19" cy="-7" r="7"/></g><g transform="translate(250 590) rotate(-10)" fill="var(--paw)"><ellipse cy="10" rx="17" ry="14"/><circle cx="-19" cy="-7" r="7"/><circle cx="-7" cy="-17" r="7.500"/><circle cx="7" cy="-17" r="7.500"/><circle cx="19" cy="-7" r="7"/></g><g transform="translate(350 520) rotate(16)" fill="var(--paw)"><ellipse cy="10" rx="17" ry="14"/><circle cx="-19" cy="-7" r="7"/><circle cx="-7" cy="-17" r="7.500"/><circle cx="7" cy="-17" r="7.500"/><circle cx="19" cy="-7" r="7"/></g><g transform="translate(450 600) rotate(-12)" fill="var(--paw)"><ellipse cy="10" rx="17" ry="14"/><circle cx="-19" cy="-7" r="7"/><circle cx="-7" cy="-17" r="7.500"/><circle cx="7" cy="-17" r="7.500"/><circle cx="19" cy="-7" r="7"/></g><g transform="translate(540 60) rotate(18)" fill="var(--paw)"><ellipse cy="10" rx="17" ry="14"/><circle cx="-19" cy="-7" r="7"/><circle cx="-7" cy="-17" r="7.500"/><circle cx="7" cy="-17" r="7.500"/><circle cx="19" cy="-7" r="7"/></g><g transform="translate(1150 90) rotate(-14)" fill="var(--paw)"><ellipse cy="10" rx="17" ry="14"/><circle cx="-19" cy="-7" r="7"/><circle cx="-7" cy="-17" r="7.500"/><circle cx="7" cy="-17" r="7.500"/><circle cx="19" cy="-7" r="7"/></g><g transform="translate(1140 560) rotate(12)" fill="var(--paw)"><ellipse cy="10" rx="17" ry="14"/><circle cx="-19" cy="-7" r="7"/><circle cx="-7" cy="-17" r="7.500"/><circle cx="7" cy="-17" r="7.500"/><circle cx="19" cy="-7" r="7"/></g><g transform="translate(40 70) rotate(14)" fill="var(--paw)"><ellipse cy="10" rx="17" ry="14"/><circle cx="-19" cy="-7" r="7"/><circle cx="-7" cy="-17" r="7.500"/><circle cx="7" cy="-17" r="7.500"/><circle cx="19" cy="-7" r="7"/></g></svg><div class="w">
 <div class="t">
 <h1>우리 아이 이야기부터<br>들려주세요</h1>
-<p>파주 운정·일산 주변 강아지를 포댕맘 집에서 돌봐드려요. 비어 있는 날짜를 보고 우리 아이 정보를 적어 신청해 주세요.</p>
-<a class="btn" href="#days">가능한 날짜 보기</a>
+<p><span class="go">파주 운정·일산 주변 강아지를 포댕맘 집에서 돌봐드려요. 비어 있는 날짜를 보고 우리 아이 정보를 적어 신청해 주세요.</span><span class="pre">희망하는 날짜와 우리 아이 정보를 남겨 주세요. 등록이 끝나면 순서대로 연락드릴게요. 파주 운정·일산 주변 보호자님을 기다려요.</span></p>
+<a class="btn" href="#days"><span class="go">가능한 날짜 보기</span><span class="pre">일정표 보기</span></a>
 </div>
 <svg class="nb" viewBox="550 48 548 690" role="img" aria-label="강아지 얼굴 스티커와 이름, 견종, 나이, 성격을 적은 돌봄 수첩 그림. 예시로 적은 내용이에요."><g transform="rotate(3 820 400)"><rect x="592" y="92" width="452" height="610" rx="18" fill="#e58fa3"/><rect x="580" y="80" width="452" height="610" rx="18" fill="#fff"/>
 <path d="M580 130h452" stroke="#dfe7fb" stroke-width="2"/><path d="M580 160h452" stroke="#dfe7fb" stroke-width="2"/><path d="M580 190h452" stroke="#dfe7fb" stroke-width="2"/><path d="M580 220h452" stroke="#dfe7fb" stroke-width="2"/><path d="M580 250h452" stroke="#dfe7fb" stroke-width="2"/><path d="M580 280h452" stroke="#dfe7fb" stroke-width="2"/><path d="M580 310h452" stroke="#dfe7fb" stroke-width="2"/><path d="M580 340h452" stroke="#dfe7fb" stroke-width="2"/><path d="M580 370h452" stroke="#dfe7fb" stroke-width="2"/><path d="M580 400h452" stroke="#dfe7fb" stroke-width="2"/><path d="M580 430h452" stroke="#dfe7fb" stroke-width="2"/><path d="M580 460h452" stroke="#dfe7fb" stroke-width="2"/><path d="M580 490h452" stroke="#dfe7fb" stroke-width="2"/><path d="M580 520h452" stroke="#dfe7fb" stroke-width="2"/><path d="M580 550h452" stroke="#dfe7fb" stroke-width="2"/><path d="M580 580h452" stroke="#dfe7fb" stroke-width="2"/><path d="M580 610h452" stroke="#dfe7fb" stroke-width="2"/><path d="M580 640h452" stroke="#dfe7fb" stroke-width="2"/><path d="M580 670h452" stroke="#dfe7fb" stroke-width="2"/><path d="M610 80v610" stroke="#dfe7fb" stroke-width="2"/><path d="M640 80v610" stroke="#dfe7fb" stroke-width="2"/><path d="M670 80v610" stroke="#dfe7fb" stroke-width="2"/><path d="M700 80v610" stroke="#dfe7fb" stroke-width="2"/><path d="M730 80v610" stroke="#dfe7fb" stroke-width="2"/><path d="M760 80v610" stroke="#dfe7fb" stroke-width="2"/><path d="M790 80v610" stroke="#dfe7fb" stroke-width="2"/><path d="M820 80v610" stroke="#dfe7fb" stroke-width="2"/><path d="M850 80v610" stroke="#dfe7fb" stroke-width="2"/><path d="M880 80v610" stroke="#dfe7fb" stroke-width="2"/><path d="M910 80v610" stroke="#dfe7fb" stroke-width="2"/><path d="M940 80v610" stroke="#dfe7fb" stroke-width="2"/><path d="M970 80v610" stroke="#dfe7fb" stroke-width="2"/><path d="M1000 80v610" stroke="#dfe7fb" stroke-width="2"/>
@@ -69,11 +74,11 @@ h1{font-size:clamp(40px,5vw,60px);word-spacing:-.08em}
 @media(max-width:960px){#months{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}}
 </style>
 <section id="days"><div class="w">
-<h2>예약 가능한 날짜</h2>
-<p class="lead">숫자만 있는 날은 비어 있고, 시간이 적힌 날은 그 시간에만 오실 수 있어요. 맡길 날과 데려갈 날을 차례로 눌러 주세요.</p>
+<h2><span class="go">예약 가능한 날짜</span><span class="pre">포댕맘 일정표</span></h2>
+<p class="lead"><span class="go">숫자만 있는 날은 비어 있고, 시간이 적힌 날은 그 시간에만 오실 수 있어요. 맡길 날과 데려갈 날을 차례로 눌러 주세요.</span><span class="pre">숫자만 있는 날은 비어 있고, 시간이 적힌 날은 그 시간에만 비어 있어요. 희망하는 날이 있으면 맡길 날과 데려갈 날을 차례로 눌러 주세요.</span></p>
 <ul class="busy" id="busy"></ul>
 <div id="months"></div>
-<div class="pick"><p id="picked" aria-live="polite">아직 고른 날짜가 없어요.</p><a class="btn" href="#ask">이 날짜로 신청하기</a></div>
+<div class="pick"><p id="picked" aria-live="polite">아직 고른 날짜가 없어요.</p><a class="btn" href="#ask"><span class="go">이 날짜로 신청하기</span><span class="pre">이 날짜로 남기기</span></a></div>
 </div></section>
 
 <style>
@@ -85,7 +90,7 @@ h1{font-size:clamp(40px,5vw,60px);word-spacing:-.08em}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="price"><div class="w">
-<h2>요금은 이렇게 받아요</h2>
+<h2><span class="go">요금은 이렇게 받아요</span><span class="pre">요금은 이렇게 받을 예정이에요</span></h2>
 <div class="two">
 <div><h3>돌봄</h3>
 <div class="won"><span>평일 하루</span><b>40,000원</b></div>
@@ -127,18 +132,18 @@ footer{padding:36px 0 110px;font-size:15px;color:var(--sub)}footer .j{font-size:
 .fix{display:none}@media(max-width:760px){.fix{display:flex;position:fixed;left:16px;right:16px;bottom:14px;z-index:6;box-shadow:0 4px 16px #0005;transition:transform .2s}.fix.off{transform:translateY(90px);visibility:hidden}}
 @media(min-width:761px){footer{padding-bottom:40px}}
 </style>
-<section id="ask"><div class="w"><h2>돌봄 신청하기</h2>
-<p class="lead">우리 아이 정보를 적어 보내 주세요. 포댕맘이 일정을 확인하고 연락드려요.</p>
+<section id="ask"><div class="w"><h2><span class="go">돌봄 신청하기</span><span class="pre">희망 날짜 남기기</span></h2>
+<p class="lead"><span class="go">우리 아이 정보를 적어 보내 주세요. 포댕맘이 일정을 확인하고 연락드려요.</span><span class="pre">남겨 주신 내용은 예약이 아니에요. 등록이 끝나면 포댕맘이 일정을 확인하고 연락드릴게요.</span></p>
 <p id="when"></p>
 <div class="sheet">
-<div id="open"><p>신청서는 새 창에서 열려요. 달력에서 고른 날짜가 미리 들어가 있어요.</p><a class="btn formlink" href="https://tally.so/r/kbABRR" target="_blank" rel="noopener">신청서 쓰기</a></div>
+<div id="open"><p>신청서는 새 창에서 열려요. 달력에서 고른 날짜가 미리 들어가 있어요.</p><a class="btn formlink" href="https://tally.so/r/kbABRR" target="_blank" rel="noopener"><span class="go">신청서 쓰기</span><span class="pre">아이 정보 남기기</span></a></div>
 <div id="inline" hidden><iframe id="form" title="포댕맘 돌봄 신청서"></iframe><p class="alt">신청서가 보이지 않으면 <a class="formlink" href="https://tally.so/r/kbABRR" target="_blank" rel="noopener">새 창에서 열어 주세요</a></p></div>
 </div>
-<div class="talk"><p>신청하기 전에 궁금한 점이 있으면 카카오톡 오픈채팅으로 물어보세요.</p><a class="btn sec" href="https://open.kakao.com/o/s5gJmf2i" target="_blank" rel="noopener">카카오톡으로 물어보기</a></div>
+<div class="talk"><p>미리 궁금한 점이 있으면 카카오톡 오픈채팅으로 물어보세요.</p><a class="btn sec" href="https://open.kakao.com/o/s5gJmf2i" target="_blank" rel="noopener">카카오톡으로 물어보기</a></div>
 </div></section>
 </main>
-<footer><div class="w"><p class="j">포댕맘의 댕댕이 돌봄서비스</p><p>파주 운정·일산 주변</p><p>동물위탁관리업 등록번호: 확인 후 표기</p></div></footer>
-<a class="btn fix" id="fix" href="#days">가능한 날짜 보기</a>
+<footer><div class="w"><p class="j">포댕맘의 댕댕이 돌봄서비스</p><p>파주 운정·일산 주변</p><p>동물위탁관리업 등록번호: <span class="go">확인 후 표기</span><span class="pre">등록 준비 중</span></p></div></footer>
+<a class="btn fix" id="fix" href="#days"><span class="go">가능한 날짜 보기</span><span class="pre">일정표 보기</span></a>
 
 <script>
 {
@@ -171,7 +176,7 @@ const cal=()=>{
     h+=`<div class="m"><h3>${dt(a).getUTCFullYear()}년 ${dt(a).getUTCMonth()+1}월</h3><div class="g">${[...W].map((w,k)=>`<span class="${k?'':'r'}">${w}</span>`).join('')}${'<span></span>'.repeat(dt(from).getUTCDay())}`;
     for(let d=from;d<z;d+=D){
       const f=info(d),on=d===s||d===e,c=on?'on':s!==null&&e!==null&&d>s&&d<e?'in':f.tag?'p':'';
-      h+=`<button type="button" class="d ${c}" data-d="${d}"${f.full?' disabled':''} aria-pressed="${on}" aria-label="${md(d)} ${f.full?'예약 마감':f.say||'예약 가능'}"><b>${dt(d).getUTCDate()}</b>${f.full?'<small>마감</small>':f.tag?`<small>${f.tag}</small>`:''}</button>`;
+      h+=`<button type="button" class="d ${c}" data-d="${d}"${f.full?' disabled':''} aria-pressed="${on}" aria-label="${md(d)} ${f.full?'일정 있음':f.say||'예약 가능'}"><b>${dt(d).getUTCDate()}</b>${f.full?`<small>${document.body.className==='wait'?'일정':'마감'}</small>`:f.tag?`<small>${f.tag}</small>`:''}</button>`;
     }
     h+='</div></div>';
   }
@@ -203,7 +208,7 @@ if(LIVE){
   document.body.append(w);
 }
 const draw=()=>{cal();text()};
-$('busy').innerHTML=B.map(b=>`<li><b>예약 마감</b> ${md(b.a)} ${hr(b.a)} ~ ${md(b.b)} ${hr(b.b)}</li>`).join('');
+$('busy').innerHTML=B.map(b=>`<li><b><span class="go">예약 마감</span><span class="pre">일정 있음</span></b> ${md(b.a)} ${hr(b.a)} ~ ${md(b.b)} ${hr(b.b)}</li>`).join('');
 $('walks').innerHTML=[30,40,50,60].map(m=>`<div class="bar"><span>${m}분</span><i style="width:${fee(m)/110}%">${won(fee(m))}</i></div>`).join('');
 $('months').addEventListener('click',ev=>{
   const b=ev.target.closest('.d');if(!b||b.disabled)return;const d=+b.dataset.d;warn='';

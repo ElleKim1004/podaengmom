@@ -68,17 +68,23 @@ h1{font-size:clamp(40px,5vw,60px);word-spacing:-.08em}
 .d:hover:not(:disabled){background:var(--sky)}.d:disabled{background:var(--shut);color:var(--sub);cursor:not-allowed}.d:disabled b{text-decoration:line-through}.d b{font-weight:500}
 .d.p{box-shadow:inset 0 0 0 2px var(--line)}
 .d.in{background:var(--sky)}.d.on,.d.on:hover:not(:disabled){background:var(--red);color:#fff}
-.pick{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;margin-top:32px;padding:20px 24px;border-radius:20px;background:var(--sun)}
-.pick p{flex:1 1 320px;font-size:18px;font-weight:500}
+.hrs{grid-column:1/-1;margin:6px 0 10px;padding:14px;border-radius:16px;background:var(--sky);scroll-margin:76px 0 200px}
+.hrs p{color:var(--ink);font-weight:700;font-size:17px;line-height:1.4}.hrs div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.g .hl{display:block;padding:8px 0 4px;text-align:left;color:var(--ink);font-size:15px}
+.hr{height:44px;padding:0;border:0;border-radius:10px;background:var(--card);color:var(--ink);font:500 16px/1 "IBM Plex Sans KR",sans-serif;cursor:pointer}.hr:hover:not(:disabled){box-shadow:inset 0 0 0 2px var(--ink)}.hr:disabled{background:none;color:var(--sub);text-decoration:line-through;cursor:not-allowed}.hr[aria-pressed=true]{background:var(--red);color:#fff}
+.d.ask{box-shadow:inset 0 0 0 3px var(--red)}
+.pick{position:sticky;bottom:12px;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;margin-top:32px;padding:18px 24px;border-radius:20px;background:var(--sun);box-shadow:0 4px 18px #0003}
+.pick p{flex:1 1 260px;font-size:18px;font-weight:500}.sl{display:flex;gap:10px;flex:0 1 auto}
+.sl button{min-height:54px;padding:6px 16px;border:0;border-radius:12px;background:var(--card);color:var(--ink);font:500 17px/1.35 "IBM Plex Sans KR",sans-serif;text-align:left;cursor:pointer}.sl button:hover{box-shadow:inset 0 0 0 2px var(--ink)}.sl small{display:block;font-size:14px;color:var(--sub)}.sl u{text-underline-offset:3px;white-space:nowrap}#days{overflow-anchor:none}
+@media(max-width:760px){.pick{padding:14px}.pick p{font-size:16px;flex-basis:100%}.sl{width:100%}.sl u{display:block}.sl button{flex:1;padding:6px 10px;font-size:16px}.pick .btn{width:100%;min-height:50px}}
 .busy{list-style:none;padding:0;margin:22px 0 0}.busy li{font-size:18px}.busy b{color:var(--redt)}
 @media(max-width:960px){#months{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}}
 </style>
 <section id="days"><div class="w">
 <h2><span class="go">예약 가능한 날짜</span><span class="pre">포댕맘 일정표</span></h2>
-<p class="lead"><span class="go">숫자만 있는 날은 비어 있고, 시간이 적힌 날은 그 시간에만 오실 수 있어요. 맡길 날과 데려갈 날을 차례로 눌러 주세요.</span><span class="pre">숫자만 있는 날은 비어 있고, 시간이 적힌 날은 그 시간에만 비어 있어요. 희망하는 날이 있으면 맡길 날과 데려갈 날을 차례로 눌러 주세요.</span></p>
+<p class="lead"><span class="go">숫자만 있는 날은 비어 있고, 시간이 적힌 날은 그 시간에만 오실 수 있어요. 맡길 날과 데려갈 날을 차례로 누르고 시간도 골라 주세요.</span><span class="pre">숫자만 있는 날은 비어 있고, 시간이 적힌 날은 그 시간에만 비어 있어요. 희망하는 날이 있으면 맡길 날과 데려갈 날을 차례로 누르고 시간도 골라 주세요.</span></p>
 <ul class="busy" id="busy"></ul>
 <div id="months"></div>
-<div class="pick"><p id="picked" aria-live="polite">아직 고른 날짜가 없어요.</p><a class="btn" href="#ask"><span class="go">이 날짜로 신청하기</span><span class="pre">이 날짜로 남기기</span></a></div>
+<div class="pick"><p id="picked" aria-live="polite"></p><div class="sl" id="sl" hidden></div><a class="btn" id="go" href="#ask" hidden><span class="go">이 일정으로 신청하기</span><span class="pre">이 일정으로 남기기</span></a></div>
 </div></section>
 
 
@@ -122,7 +128,7 @@ footer{padding:36px 0 110px;font-size:15px;color:var(--sub)}footer .j{font-size:
 <p class="lead"><span class="go">우리 아이 정보를 적어 보내 주세요. 포댕맘이 일정을 확인하고 연락드려요.</span><span class="pre">남겨 주신 내용은 예약이 아니에요. 등록이 끝나면 포댕맘이 일정을 확인하고 연락드릴게요.</span></p>
 <p id="when"></p>
 <div class="sheet">
-<div id="open"><p>신청서는 새 창에서 열려요. 달력에서 고른 날짜가 미리 들어가 있어요.</p><a class="btn formlink" href="https://tally.so/r/kbABRR" target="_blank" rel="noopener"><span class="go">신청서 쓰기</span><span class="pre">아이 정보 남기기</span></a></div>
+<div id="open"><p>신청서는 새 창에서 열려요. 달력에서 고른 날짜와 시간이 미리 들어가 있어요.</p><a class="btn formlink" href="https://tally.so/r/kbABRR" target="_blank" rel="noopener"><span class="go">신청서 쓰기</span><span class="pre">아이 정보 남기기</span></a></div>
 <div id="inline" hidden><iframe id="form" title="포댕맘 돌봄 신청서"></iframe><p class="alt">신청서가 보이지 않으면 <a class="formlink" href="https://tally.so/r/kbABRR" target="_blank" rel="noopener">새 창에서 열어 주세요</a></p></div>
 </div>
 <div class="talk"><p>미리 궁금한 점이 있으면 카카오톡 오픈채팅으로 물어보세요.</p><a class="btn sec" href="https://open.kakao.com/o/s5gJmf2i" target="_blank" rel="noopener">카카오톡으로 물어보기</a></div>
@@ -138,49 +144,59 @@ const BOOKINGS=[
   {from:'2027-01-08 20:00',to:'2027-01-12 12:00'},
 ];
 const MONTHS=3;            // 이번 달을 포함해 보여줄 개월 수
+const OPEN=8,CLOSE=22;     // 맡기고 데려갈 수 있는 시간 (8시~22시)
 /* ============================================================================ */
 const $=i=>document.getElementById(i),W='일월화수목금토',H=36e5,D=24*H;
 const t=s=>Date.parse(s.replace(' ','T')+':00Z');            // 한국 시각을 그대로 숫자로 다룸
-const now=Date.now()+9*H,today=Math.floor(now/D)*D;
+const now=Date.now()+9*H,today=Math.floor((now+(24-CLOSE)*H)/D)*D;   // 오늘 고를 시간이 끝나면 내일부터 보여줌
 const dt=x=>new Date(x),md=x=>`${dt(x).getUTCMonth()+1}월 ${dt(x).getUTCDate()}일(${W[dt(x).getUTCDay()]})`;
 const hr=x=>{const h=dt(x).getUTCHours(),m=dt(x).getUTCMinutes();return(h==12?'낮 12':h<12?'오전 '+(h||12):'오후 '+(h-12))+'시'+(m?` ${m}분`:'')};
 const B=BOOKINGS.map(b=>({a:t(b.from),b:t(b.to)})).filter(b=>b.b>now).sort((x,y)=>x.a-y.a);
-const nb=x=>md(x).replace(' ','\u00a0');
-let s=null,e=null,warn='';
+let s=null,e=null,ask=null,warn='';   // s·e: 맡기는·데려가는 일시, ask: 시간을 고르는 중인 날
+const day=x=>x===null?null:Math.floor(x/D)*D,hours=d=>Array.from({length:CLOSE-OPEN+1},(_,i)=>d+(OPEN+i)*H);
+const okS=x=>x>now&&!B.some(b=>b.a<=x&&b.b>x),okE=x=>x>now&&(s===null||x>s&&!B.some(b=>b.a<x&&b.b>s));
 const info=d=>{
   const hit=B.filter(b=>b.a<d+D&&b.b>d);if(!hit.length)return{};
-  if(hit.some(b=>b.a<=d&&b.b>=d+D))return{full:1};
+  if(!hours(d).some(x=>!B.some(b=>b.a<x&&b.b>x)))return{full:1};
   const st=hit.find(b=>b.a>d),en=hit.find(b=>b.b<d+D);
   return st&&en&&en!==st?{tag:'일부',say:`${hr(en.b)}부터 ${hr(st.a)}까지 가능`}:st?{tag:`~${dt(st.a).getUTCHours()}시`,say:`${hr(st.a)} 전까지 가능`}:{tag:`${dt(en.b).getUTCHours()}시~`,say:`${hr(en.b)}부터 가능`};
 };
-const clash=(x,y)=>x===y?info(x).full:B.some(b=>b.a<=y&&b.b>x+D);
+const strip=()=>{
+  const {d,k}=ask,ok=k==='s'?okS:okE,cur=k==='s'?s:e,row=l=>l.map(x=>`<button type="button" class="hr" data-x="${x}"${ok(x)?'':' disabled'} aria-pressed="${x===cur}" aria-label="${hr(x)}">${dt(x).getUTCHours()%12||12}시</button>`).join('');
+  const l=hours(d),am=l.filter(x=>x<d+12*H),pm=l.filter(x=>x>=d+12*H);
+  return`<div class="hrs" id="hrs" role="group" aria-labelledby="hq"><p id="hq">${md(d)} 몇 시에 ${k==='s'?'맡기세요':'데려가세요'}?</p><span class="hl">오전</span><div>${row(am)}</div><span class="hl">오후</span><div>${row(pm)}</div></div>`;
+};
 const cal=()=>{
   const n=dt(today),Y=n.getUTCFullYear(),M=n.getUTCMonth();let h='';
   for(let i=0;i<MONTHS;i++){
     const a=Date.UTC(Y,M+i,1),z=Date.UTC(Y,M+i+1,1),from=Math.max(a,today);
     h+=`<div class="m"><h3>${dt(a).getUTCFullYear()}년 ${dt(a).getUTCMonth()+1}월</h3><div class="g">${[...W].map((w,k)=>`<span class="${k?'':'r'}">${w}</span>`).join('')}${'<span></span>'.repeat(dt(from).getUTCDay())}`;
     for(let d=from;d<z;d+=D){
-      const f=info(d),on=d===s||d===e,c=on?'on':s!==null&&e!==null&&d>s&&d<e?'in':f.tag?'p':'';
+      const f=info(d),on=d===day(s)||d===day(e),c=(on?'on':s!==null&&e!==null&&d>s&&d<e?'in':f.tag?'p':'')+(ask?.d===d&&!on?' ask':'');
       h+=`<button type="button" class="d ${c}" data-d="${d}"${f.full?' disabled':''} aria-pressed="${on}" aria-label="${md(d)} ${f.full?'일정 있음':f.say||'예약 가능'}"><b>${dt(d).getUTCDate()}</b>${f.full?`<small>${document.body.className==='wait'?'일정':'마감'}</small>`:f.tag?`<small>${f.tag}</small>`:''}</button>`;
+      if(ask&&ask.d<=d&&(dt(d).getUTCDay()===6||d+D===z)&&d-ask.d<7*D&&ask.d>=d-dt(d).getUTCDay()*D&&ask.d>=a)h+=strip();
     }
     h+='</div></div>';
   }
   $('months').innerHTML=h;
 };
+const at=x=>`${md(x)} ${hr(x)}`;
 const text=()=>{
-  const note=d=>d!==null&&info(d).say?` ${md(d)}은 ${info(d).say}해요.`:'';
-  $('picked').textContent=warn||(s===null?'아직 고른 날짜가 없어요.':e===null?`${md(s)}에 맡겨요. 데려갈 날도 눌러 주세요.${note(s)}`:`${md(s)}에 맡기고 ${s===e?'같은 날':md(e)+'에'} 데려가요.${note(s)}${s===e?'':note(e)}`);
-  $('when').textContent=s===null?'달력에서 날짜를 고르면 신청서에 자동으로 들어가요.':e===null?`맡기는\u00a0날 ${nb(s)}`:`맡기는\u00a0날 ${nb(s)}, 데려가는\u00a0날 ${nb(e)}`;
+  $('picked').textContent=warn||(ask?`${md(ask.d)} ${ask.k==='s'?'맡기는':'데려가는'} 시간을 골라 주세요.`:s===null?'맡길 날을 눌러 주세요.':e===null?'이제 데려갈 날을 눌러 주세요.':'이 일정이 맞나요? 누르면 시간을 바꿀 수 있어요.');
+  $('sl').hidden=s===null;$('go').hidden=s===null||e===null;
+  $('sl').innerHTML=[['s','맡기는 날',s],['e','데려가는 날',e]].filter(x=>x[2]!==null).map(([k,n,x])=>`<button type="button" data-k="${k}" aria-label="${n} ${at(x)}, 시간 바꾸기"><small>${n}</small>${md(x)} <u>${hr(x)}</u></button>`).join('');
+  const q=x=>at(x).replace(/ /g,'\u00a0');
+  $('when').textContent=s===null?'달력에서 날짜와 시간을 고르면 신청서에 자동으로 들어가요.':e===null?`맡기는\u00a0날 ${q(s)}`:`맡기는\u00a0날 ${q(s)}, 데려가는\u00a0날 ${q(e)}`;
   form();
 };
-/* 신청서(Tally). 고른 날짜만 주소로 넘기고, 나머지 정보는 신청서 안에서 바로 보냅니다 */
+/* 신청서(Tally). 고른 날짜와 시간만 주소로 넘기고, 나머지 정보는 신청서 안에서 바로 보냅니다 */
 const ID='kbABRR',LIVE=self===top&&location.protocol==='https:';
 let shown='',used=false,failed=false;
 const form=()=>{
-  const q=[['in',s],['out',e]].filter(x=>x[1]!==null).map(([k,v])=>`${k}=${dt(v).toISOString().slice(0,10)}`).join('&');
+  const q=[['in',s],['out',e]].filter(x=>x[1]!==null).map(([k,v])=>`${k}=${dt(v).toISOString().slice(0,10)}`).concat(s===null?[]:'time='+encodeURIComponent(e===null?`${hr(s)}에 맡길게요`:`${hr(s)}에 맡기고 ${hr(e)}에 데려갈게요`)).join('&');
   document.querySelectorAll('.formlink').forEach(a=>a.href=`https://tally.so/r/${ID}${q?'?'+q:''}`);
   if(!LIVE)return;
-  if(used){if(q!==shown)$('when').textContent+=' (쓰던 신청서의 날짜도 바꿔 주세요)';return}
+  if(used){if(q!==shown)$('when').textContent+=' (쓰던 신청서의 날짜와 시간도 바꿔 주세요)';return}
   if(q===shown&&$('form').dataset.tallySrc)return;
   shown=q;const f=$('form');f.removeAttribute('src');f.dataset.tallySrc=`https://tally.so/embed/${ID}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1${q?'&'+q:''}`;
   if(window.Tally)Tally.loadEmbeds();else if(failed)f.src=f.dataset.tallySrc;
@@ -194,15 +210,32 @@ if(LIVE){
 }
 const draw=()=>{cal();text()};
 $('busy').innerHTML=B.map(b=>`<li><b><span class="go">예약 마감</span><span class="pre">일정 있음</span></b> ${md(b.a)} ${hr(b.a)} ~ ${md(b.b)} ${hr(b.b)}</li>`).join('');
+const show=(d,k)=>{
+  if(!hours(d).some(k==='s'?okS:okE)){warn=k==='s'?'이날은 데려가는 날로만 고를 수 있어요. 맡길 날을 다시 골라 주세요.':'그 사이에 다른 일정이 있거나 남은 시간이 없어요. 맡길 날부터 다시 골라 주세요.';s=e=ask=null}
+  else ask={d,k};
+};
+const draw2=(f,d)=>{   // 달력 높이가 바뀌어도 누른 날짜가 제자리에 있게 함
+  const y=()=>document.querySelector(`[data-d="${d}"]`).getBoundingClientRect().top,a=y();draw();if(f[1]==='d')scrollBy({top:y()-a,behavior:'instant'});
+  $('hrs')?.scrollIntoView({block:'nearest'});document.querySelector(f)?.focus({preventScroll:true});save()};
 $('months').addEventListener('click',ev=>{
-  const b=ev.target.closest('.d');if(!b||b.disabled)return;const d=+b.dataset.d;warn='';
-  if(s===null||e!==null||d<s){s=d;e=null}
-  else if(clash(s,d)){warn='고른 기간 안에 이미 예약된 날이 있어요. 맡길 날부터 다시 골라 주세요.';s=e=null}
-  else e=d;
-  draw();document.querySelector(`[data-d="${d}"]`)?.focus({preventScroll:true});save();
+  const b=ev.target.closest('.d,.hr');if(!b||b.disabled)return;warn='';
+  if(b.dataset.x){
+    const x=+b.dataset.x,d=ask.d;
+    if(ask.k==='s'){s=x;if(e!==null&&!okE(e))e=null}else e=x;
+    ask=null;return draw2(`[data-d="${d}"]`,d);
+  }
+  const d=+b.dataset.d;
+  if(ask?.d===d&&!(ask.k==='s'&&s!==null&&e===null))ask=null;
+  else if(s===null||e!==null||d<day(s)){s=e=null;show(d,'s')}
+  else show(d,'e');
+  draw2(`[data-d="${d}"]`,d);
 });
-const save=()=>window.claude?.hot?.snapshot?.(()=>({s,e}));
-const start=x=>{if(x&&x.s>=today){s=x.s;e=x.e??null}draw()};
+$('sl').addEventListener('click',ev=>{
+  const k=ev.target.closest('button')?.dataset.k;if(!k)return;warn='';
+  ask={d:day(k==='s'?s:e),k};draw2('.hr[aria-pressed=true]',ask.d);
+});
+const save=()=>window.claude?.hot?.snapshot?.(()=>({v:2,s,e}));
+const start=x=>{if(x?.v===2&&x.s>now){s=x.s;e=x.e??null}draw()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 const seen=new Set(),eye=new IntersectionObserver(l=>{l.forEach(x=>x.isIntersecting?seen.add(x.target):seen.delete(x.target));$('fix').classList.toggle('off',seen.size>0)});
 for(const q of['.hero .btn','#days','#ask'])eye.observe(document.querySelector(q));
